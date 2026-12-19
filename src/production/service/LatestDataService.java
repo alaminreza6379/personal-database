@@ -1,17 +1,26 @@
 package production.service;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
+import production.database.LatestData;
+
+import java.util.Map;
 
 public class LatestDataService {
 
-    private final Path path = Path.of("src","resources","persistence.txt");
-    private final FileService fileService = new FileService();
+    private final LatestData latestData = new LatestData();
 
     public void put(String key,String value) {
-        fileService.write(path,key+"-w00w-"+value+"\n");
+        latestData.put(key,value);
     }
 
+    public Map<String,String> get() {
+        return latestData.fetch();
+    }
+
+    public void backup() {
+        latestData.backup();
+    }
+
+    public void delete(String key){
+        latestData.delete(key);
+    }
 }

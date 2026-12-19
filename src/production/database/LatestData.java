@@ -1,23 +1,26 @@
 package production.database;
 
-import production.service.LatestDataService;
+import production.service.LatestFileService;
 
-import java.io.IOException;
-import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.Map;
 
 public class LatestData {
 
-    private Map<String, String> map;
-    LatestDataService service = new LatestDataService();
+    private Map<String, String> map = new HashMap<>();
+    LatestFileService latestFileService = new LatestFileService();
 
-    public void put (String key,String value) throws IOException {
+    public void put (String key,String value) {
         if (map.containsKey(key)) {
             map.replace(key, value);
-
+            return;
         }
         map.put(key,value);
-        service.put(key,value);
+        latestFileService.write(key+"="+value+"\n");
+    }
+
+    public Map<String,String> fetch() {
+        return map;
     }
 
     public String get(String key) {
@@ -27,11 +30,13 @@ public class LatestData {
     }
 
     public void delete(String key) {
-        if (map.containsKey(key))
+        if (map.containsKey(key)) {
+            latestFileService.write(":"+key+"="+map.get(key));
             map.remove(key);
+        }
     }
 
     public void backup(){
-
+        map = latestFileService.fetch();
     }
 }
