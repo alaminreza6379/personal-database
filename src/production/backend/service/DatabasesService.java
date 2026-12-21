@@ -12,5 +12,8 @@ public class DatabasesService {
         return databases.fetchDatabases();
     }
 
+    public List<String> fetchTables(String i) {
+
+    }
 
 }

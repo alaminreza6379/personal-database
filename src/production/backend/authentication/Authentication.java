@@ -16,6 +16,11 @@ public class Authentication {
 
     private String name;
 
+
+    public Authentication(){
+       fetch();
+    }
+
     public boolean createAccount(SignupDto signupDto){
         if (!isPresent())
             return false;
@@ -37,8 +42,8 @@ public class Authentication {
         if (isAuthenticated())
             return false;
 
-        String name = secrets.get(0).substring(4);
-        SignupDto signupDto = new SignupDto(name,secrets.get(1).substring(4),secrets.get(2).substring(8));
+        String name = secrets.get(0).substring(5);
+        SignupDto signupDto = new SignupDto(name,secrets.get(1).substring(54),secrets.get(2).substring(9));
 
 
         if (!loginDto.user().equals(signupDto.user()))
